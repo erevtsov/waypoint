@@ -38,10 +38,10 @@ data     = ["waypoint[yfinance,fred,eodhd]"]
 test = [
     "pytest>=9.2",
     "pytest-cov>=7.1",
-    "hypothesis>=6.170.29",
+    "hypothesis>=6.173.2",
 ]
 lint = [
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
 ]
 typecheck = [
     "mypy>=2.4.1",
