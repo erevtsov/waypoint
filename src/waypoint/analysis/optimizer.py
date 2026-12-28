@@ -225,10 +225,11 @@ class Optimizer:
 
             if problem.status not in ("optimal", "optimal_inaccurate"):
                 continue
-            if w_var.value is None:
+            w_value = w_var.value
+            if w_value is None:
                 continue
 
-            w_opt: np.ndarray = w_var.value
+            w_opt = np.asarray(w_value, dtype=np.float64)
             port_variance = float(w_opt @ sigma @ w_opt)
             port_vol = math.sqrt(max(port_variance, 0.0))
             port_return = float(mu @ w_opt)
