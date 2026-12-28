@@ -123,7 +123,8 @@ class LedoitWolf:
         S = np.atleast_2d(np.cov(X, rowvar=False)) if T > 1 else X.T @ X
         mu = float(np.trace(S)) / p
         shrunk: np.ndarray = (1.0 - alpha) * S + alpha * mu * np.eye(p)
-        return shrunk * periods_per_year
+        annualised: np.ndarray = shrunk * periods_per_year
+        return annualised
 
 
 @dataclass(frozen=True)
@@ -163,7 +164,8 @@ class EWMACovariance:
         mu = weights @ data  # (p,)
         X_c = data - mu  # (T, p) centred
         cov: np.ndarray = (X_c * weights[:, np.newaxis]).T @ X_c
-        return cov * periods_per_year
+        annualised: np.ndarray = cov * periods_per_year
+        return annualised
 
 
 @dataclass(frozen=True)
